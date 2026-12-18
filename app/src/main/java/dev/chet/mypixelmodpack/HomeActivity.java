@@ -33,7 +33,8 @@ public final class HomeActivity extends Activity {
         {"wake", "Double Tap 2 Wake", ""},
         {"speaker", "SpeakerControl", "dev.chet.speakercontrol.MainActivity"},
         {"pie", "ChromePie Status Match", "dev.chet.chromepiestatusmatch.settings.PieSettings"},
-        {"notification_tap", "Tap notification icons", ""}
+        {"notification_tap", "Tap notification icons", ""},
+        {"hide_roaming", "Hide roaming indicator (R)", ""}
     };
     private SharedPreferences prefs;
     private LinearLayout page;
@@ -79,7 +80,7 @@ public final class HomeActivity extends Activity {
                         if(tag instanceof String && ((String)tag).startsWith("category:"))child.setVisibility(((String)tag).contains(q)?View.VISIBLE:View.GONE);}}
                 public void afterTextChanged(android.text.Editable text){}
             });
-            navigation("Status bar","Battery, mobile icons and network activity",new int[]{0,2,3,7,11});
+            navigation("Status bar","Battery, mobile icons and network activity",new int[]{0,2,3,7,11,12});
             navigation("Navigation","Icons, OPA animation, cursor arrows and colours",new int[]{1,4,5,6});
             navigation("Calls & browser","Speakerphone commands and ChromePie",new int[]{9,10});
             navigation("Screen & wake","Double Tap to Wake",new int[]{8});
@@ -100,7 +101,7 @@ public final class HomeActivity extends Activity {
             action("Startup diagnostics","View process reports and copy the full log",this::diagnostics);
             action("Scope & restart help","Which processes need to restart",this::help);
         } else {
-            int[] indices="Status bar".equals(section)?new int[]{0,2,3,7,11}:"Navigation".equals(section)?new int[]{1,4,5,6}:"Calls & browser".equals(section)?new int[]{9,10}:new int[]{8};
+            int[] indices="Status bar".equals(section)?new int[]{0,2,3,7,11,12}:"Navigation".equals(section)?new int[]{1,4,5,6}:"Calls & browser".equals(section)?new int[]{9,10}:new int[]{8};
             note(page,"Switch changes take effect after the relevant process restarts or the phone reboots.");
             for(int i:indices) feature(i);
         }
@@ -148,6 +149,7 @@ public final class HomeActivity extends Activity {
     }
     private String description(String key) {
         switch(key) {
+            case "hide_roaming": return "Hide the mobile roaming R and its spacing. Does not change roaming, calls or mobile data. Scope: System UI. Restart System UI or reboot after changing.";
             case "notification_tap": return "Tap a visible AquaMail, YAATA or Phone notification icon to open that app. One app per tap; drags still open the shade. Unlocked screen only. Scope: System UI. Restart System UI or reboot after enabling.";
             case "speaker": return "Phone and WhatsApp calls. Scope: default Phone app/InCall UI plus WhatsApp. Choose the target in SpeakerControl; existing Tasker actions and TOKEN remain supported.";
             case "pie": return "ChromePie menu with status-bar colour matching. Scope: Titanium or supported Chromium browser. Configure the menu here; restart the browser after changes.";
@@ -179,7 +181,7 @@ public final class HomeActivity extends Activity {
     }
     private void diagnostics() {
         StringBuilder text=new StringBuilder("My Pixel Mod Pack "+BuildConfig.VERSION_NAME+"\nSaved switches (restart required):\n");
-        text.append("versionCode=").append(BuildConfig.VERSION_CODE).append("; build_id=pack-3.7.0-r1\n");
+        text.append("versionCode=").append(BuildConfig.VERSION_CODE).append("; build_id=pack-3.10.0-r1\n");
         for(String[] f:FEATURES) text.append(f[0]).append('=').append(prefs.getBoolean(f[0],false)).append('\n');
         android.os.Bundle batteryOptions=dev.chet.batterygradient.SettingsProvider.getDisplayOptions(this);
         text.append("\nBattery settings: style=").append(batteryOptions.getString("style"))

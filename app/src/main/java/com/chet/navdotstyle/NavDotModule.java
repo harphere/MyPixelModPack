@@ -45,7 +45,7 @@ public final class NavDotModule extends LegacyModule {
 
     private void reloadStyle() {
         String value = prefs == null ? "mixed" : prefs.getString("style", "mixed");
-        style = "dots".equals(value) || "marks".equals(value) ? value : "mixed";
+        style = "dots".equals(value) || "marks".equals(value) || SquareToolsGlyphs.STYLE.equals(value) ? value : "mixed";
     }
 
     @Override public void onPackageReady(PackageReadyParam param) {
@@ -221,6 +221,13 @@ public final class NavDotModule extends LegacyModule {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setColor(resolveColor(view));
         paint.setAlpha(Math.round(Color.alpha(paint.getColor()) * (view.isPressed() ? 0.62f : 1f)));
+
+        if (SquareToolsGlyphs.STYLE.equals(style)) {
+            int glyph=role==Role.BACK ? SquareToolsGlyphs.BACK : role==Role.HOME ? SquareToolsGlyphs.HOME : SquareToolsGlyphs.RECENTS;
+            float size=Math.min(24f*density,Math.min(view.getWidth(),view.getHeight()));
+            SquareToolsGlyphs.draw(canvas,glyph,cx,cy,size,paint,role==Role.BACK && isImeVisible(view));
+            return;
+        }
 
         if ("marks".equals(style)) {
             boolean verticalBack = role == Role.BACK && isImeVisible(view);

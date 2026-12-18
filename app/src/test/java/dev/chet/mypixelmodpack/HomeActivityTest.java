@@ -72,6 +72,17 @@ public class HomeActivityTest {
             assertTrue(report.contains("12 grants; 0 failures")); assertTrue(report.contains("settings_entry="));
         }
     }
+    @Test public void roamingSwitchDefaultsOffAndPreservesBatteryAndMobile() {
+        Context c=RuntimeEnvironment.getApplication();SharedPreferences p=c.getSharedPreferences("features_v2",0);
+        p.edit().clear().putBoolean("battery",true).putBoolean("mobile",true).commit();
+        Intent intent=new Intent(c,HomeActivity.class).putExtra("section","Status bar");
+        try(var controller=Robolectric.buildActivity(HomeActivity.class,intent).setup()) {
+            Switch toggle=find(controller.get().findViewById(android.R.id.content),"Hide roaming indicator (R)");
+            assertNotNull(toggle);assertFalse(toggle.isChecked());toggle.setChecked(true);
+            assertTrue(p.getBoolean("hide_roaming",false));assertTrue(p.getBoolean("battery",false));assertTrue(p.getBoolean("mobile",false));
+            toggle.setChecked(false);assertFalse(p.getBoolean("hide_roaming",true));
+        }
+    }
     private static android.widget.TextView findLabel(View v,String prefix) {
         if(v instanceof android.widget.TextView && ((android.widget.TextView)v).getText().toString().startsWith(prefix)) return (android.widget.TextView)v;
         if(v instanceof ViewGroup) { var g=(ViewGroup)v; for(int i=0;i<g.getChildCount();i++) { var found=findLabel(g.getChildAt(i),prefix); if(found!=null) return found; } }

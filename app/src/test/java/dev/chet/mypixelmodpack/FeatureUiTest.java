@@ -22,6 +22,10 @@ public class FeatureUiTest {
         try(var controller=Robolectric.buildActivity(com.chet.navdotstyle.MainActivity.class).setup()) {
             var a=controller.get(); ViewGroup content=a.findViewById(android.R.id.content);
             assertEquals("pack-ui-wrapper",content.getChildAt(0).getTag());
+            assertTrue(((RadioButton)a.findViewById(1001)).isChecked());
+            RadioButton tools=a.findViewById(1004);assertNotNull(tools);tools.performClick();
+            assertEquals("square_tools",c.getSharedPreferences("nav_icons_v2",0).getString("style",""));
+            controller.pause().resume();assertTrue(((RadioButton)a.findViewById(1004)).isChecked());
             RadioButton marks=a.findViewById(1002); marks.performClick();
             assertEquals("marks",c.getSharedPreferences("nav_icons_v2",0).getString("style",""));
             controller.pause().resume();

@@ -27,7 +27,9 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        setContentView(buildUi());
+        android.widget.ScrollView scroll=new android.widget.ScrollView(this);
+        scroll.addView(buildUi());
+        setContentView(scroll);
     }
 
     @Override protected void onStart() {
@@ -45,7 +47,7 @@ public final class MainActivity extends Activity {
         root.setBackgroundColor(0xFFF7F7FA);
 
         TextView title = new TextView(this);
-        title.setText("Nav Dot Style");
+        title.setText("Navigation icons");
         title.setTextSize(28);
         title.setTextColor(0xFF15151A);
         title.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
@@ -66,8 +68,9 @@ public final class MainActivity extends Activity {
         addChoice("Three small dots", "dots", 1001);
         addChoice("Three short hashmarks", "marks", 1002);
         addChoice("Small • large • small dots", "mixed", 1003);
+        addChoice("Square tools (photo)", SquareToolsGlyphs.STYLE, 1004);
         choices.setOnCheckedChangeListener((group, id) -> {
-            String style = id == 1001 ? "dots" : id == 1002 ? "marks" : "mixed";
+            String style = id == 1001 ? "dots" : id == 1002 ? "marks" : id == 1004 ? SquareToolsGlyphs.STYLE : "mixed";
             preview.style = style;
             preview.invalidate();
             if (prefs != null) prefs.edit().putString("style", style).apply();
@@ -88,7 +91,7 @@ public final class MainActivity extends Activity {
         root.addView(status);
 
         TextView note = new TextView(this);
-        note.setText("Designed for Android 16 three-button navigation. If the icons do not change immediately after first setup, restart Launcher3 or reboot once.");
+        note.setText("Square tools matches the supplied photo: gear = Back, arrow = Home, filled corner = Recents. Back rotates while the keyboard is visible. Designed for three-button navigation. If the icons do not change immediately after first setup, restart Launcher3 or reboot once.");
         note.setTextColor(0xFF777781);
         note.setPadding(0, dp(12), 0, 0);
         root.addView(note);
@@ -108,7 +111,7 @@ public final class MainActivity extends Activity {
     }
 
     private void select(String style) {
-        int id = "dots".equals(style) ? 1001 : "marks".equals(style) ? 1002 : 1003;
+        int id = "dots".equals(style) ? 1001 : "marks".equals(style) ? 1002 : SquareToolsGlyphs.STYLE.equals(style) ? 1004 : 1003;
         choices.check(id);
         preview.style = style;
         preview.invalidate();
@@ -138,7 +141,9 @@ public final class MainActivity extends Activity {
             float cy = getHeight() / 2f;
             float[] x = {getWidth() * .22f, getWidth() * .5f, getWidth() * .78f};
             for (int i = 0; i < 3; i++) {
-                if ("marks".equals(style)) {
+                if (SquareToolsGlyphs.STYLE.equals(style)) {
+                    SquareToolsGlyphs.draw(canvas,i,x[i],cy,dp(28),paint,false);
+                } else if ("marks".equals(style)) {
                     float w = dp(14), h = dp(3);
                     canvas.drawRoundRect(x[i] - w / 2, cy - h / 2, x[i] + w / 2,
                             cy + h / 2, h / 2, h / 2, paint);

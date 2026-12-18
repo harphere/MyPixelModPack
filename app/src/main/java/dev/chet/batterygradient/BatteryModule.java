@@ -175,14 +175,11 @@ public final class BatteryModule implements IXposedHookLoadPackage {
                 }
                 return;
             }
-            View stock = findIconifyBattery(container);
-            if (stock == null) {
-                int batteryId = root.getResources().getIdentifier("battery", "id", UI);
-                stock = batteryId == 0 ? null : root.findViewById(batteryId);
-            }
+            View stock = BatteryPlacement.anchor(root, container, null);
             Holder holder = new Holder(container, false, stock);
             HOLDERS.put(container, holder);
             holder.attach();
+            holder.refresh(root);
             watch(root, holder);
             // Iconify moves the ComposeView roughly 200 ms after attach.
             root.postDelayed(() -> holder.refresh(root), 350);
@@ -194,16 +191,6 @@ public final class BatteryModule implements IXposedHookLoadPackage {
             ViewGroup group = findSystemIcons(root);
             if (group != null) uninstall(group);
         }
-    }
-
-    private static View findIconifyBattery(ViewGroup systemIcons) {
-        // Iconify v8.0.0's DualStatusbar.findBatteryView selects the last
-        // direct ComposeView child of system_icons.
-        for (int i = systemIcons.getChildCount() - 1; i >= 0; i--) {
-            View child = systemIcons.getChildAt(i);
-            if ("ComposeView".equals(child.getClass().getSimpleName())) return child;
-        }
-        return null;
     }
 
     private static void watch(View root, Holder holder) {
@@ -226,6 +213,7 @@ public final class BatteryModule implements IXposedHookLoadPackage {
         final ViewGroup group;
         final boolean insideStockBattery;
         View stockBattery;
+        ViewGroup lastReportedRow;
         final ImageView icon;
         final GradientBatteryDrawable drawable = new GradientBatteryDrawable();
         final IdentityHashMap<View, Integer> nativeVisibility = new IdentityHashMap<>();
@@ -300,12 +288,16 @@ public final class BatteryModule implements IXposedHookLoadPackage {
 
         void refresh(View root) {
             if (insideStockBattery) return;
-            // Prefer the ComposeView that Iconify moves into its battery row.
-            View compose = findIconifyBattery(group);
-            if (compose != null) stockBattery = compose;
-            if (stockBattery != null && stockBattery.getParent() instanceof ViewGroup
-                    && stockBattery.isAttachedToWindow()) {
-                placeBesideBattery((ViewGroup) stockBattery.getParent());
+            stockBattery = BatteryPlacement.anchor(root, group, stockBattery);
+            ViewGroup row=BatteryPlacement.destination(root,group,stockBattery);
+            if(row.isAttachedToWindow()) {
+                placeBesideBattery(row);
+                if(lastReportedRow!=row) {
+                    lastReportedRow=row;
+                    dev.chet.mypixelmodpack.PackRuntime.report("battery placement",
+                        root.findViewWithTag(BatteryPlacement.END_SIDE)!=null
+                            ? "Following Iconify dual-status-bar battery row" : "Following native battery container");
+                }
             }
             hideNative();
         }
