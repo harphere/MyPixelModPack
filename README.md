@@ -1,7 +1,10 @@
+<<<<<<< HEAD
 # My Pixel Mod Pack 3.10.0
 
 New optional Square tools (photo) navigation icons. See docs/SQUARE_TOOLS_3.10.0.md. All previous features retained.
 
+=======
+>>>>>>> aeb0200698adbe929c72ff3f05f6efd9e2e7e166
 # My Pixel Mod Pack 3.9.0
 
 Iconify dual-status-bar battery-row compatibility and an optional Hide roaming indicator (R) switch. See docs/ICONIFY_AND_ROAMING_3.9.0.md.
