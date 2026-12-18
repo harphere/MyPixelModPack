@@ -3,11 +3,24 @@ android {
  namespace 'dev.chet.mypixelmodpack'
  buildFeatures { buildConfig true }
  compileSdk 36
- defaultConfig { applicationId 'dev.chet.mypixelmodpack'; minSdk 35; targetSdk 28; versionCode 52; versionName '3.10.0' }
+ defaultConfig { applicationId 'dev.chet.mypixelmodpack'; minSdk 35; targetSdk 28; versionCode 53; versionName '3.10.1' }
  signingConfigs { pack { storeFile file('pack-development.jks'); storePassword 'android'; keyAlias 'pack'; keyPassword 'android' } }
  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.pack } }
  lint { disable 'ExpiredTargetSdkVersion' }
- testOptions { unitTests.includeAndroidResources = true }
+ testOptions {
+  unitTests.includeAndroidResources = true
+  unitTests.all {
+   // Robolectric resolves its Android runtime separately from Gradle repositories.
+   systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+   systemProperty 'robolectric.dependency.repo.id', 'mavenCentralApache'
+   testLogging {
+    events 'failed'
+    exceptionFormat 'full'
+    showCauses true
+    showStackTraces true
+   }
+  }
+ }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies {

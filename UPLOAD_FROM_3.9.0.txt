@@ -1,6 +1,4 @@
-Upload the following paths ONLY if your repository already contains the complete 3.9.0 source.
-Preserve folder paths and include every listed file because the integrity lock checks them.
-For an older/mixed repository, use the complete source ZIP.
+Upgrade from COMPLETE 3.9.0 source only. Preserve paths and upload every listed file.
 
 .github/workflows/build.yml
 README.md
@@ -13,9 +11,10 @@ app/src/main/java/com/chet/navdotstyle/SquareToolsGlyphs.java
 app/src/main/java/dev/chet/mypixelmodpack/HomeActivity.java
 app/src/test/java/com/chet/navdotstyle/SquareToolsGlyphsTest.java
 app/src/test/java/dev/chet/mypixelmodpack/FeatureUiTest.java
+docs/CI_RUNTIME_3.10.1.md
 docs/SQUARE_TOOLS_3.10.0.md
 release-source-sha256.json
 scripts/check_apk.py
 scripts/check_pack.py
 
-15 files changed/added. This instruction file itself is optional.
+16 files changed/added. These instructions are optional; for older/mixed source use the full ZIP.
