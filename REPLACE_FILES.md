@@ -1,3 +1,3 @@
-# Complete source 3.10.1
+# Complete source 3.10.2
 
-Replace repository contents using the full ZIP, or use UPLOAD_FROM_3.10.0.txt only if your repo already matches complete 3.10.0. Preserve paths and upload all listed files together with release-source-sha256.json. Run Actions. Tests remain mandatory. If the run fails, its test-reports artifact and full exception log now expose the underlying cause.
+Use the complete source ZIP, or UPLOAD_FROM_3.10.1.txt only if your repository already contains complete 3.10.1. Preserve paths and include the integrity lock. Run Actions, install the APK, keep Hide roaming indicator (R) enabled, then reboot/restart System UI. No new scopes or switch reset is required. The same workflow retains test reports on failure.

@@ -3,7 +3,7 @@ android {
  namespace 'dev.chet.mypixelmodpack'
  buildFeatures { buildConfig true }
  compileSdk 36
- defaultConfig { applicationId 'dev.chet.mypixelmodpack'; minSdk 35; targetSdk 28; versionCode 53; versionName '3.10.1' }
+ defaultConfig { applicationId 'dev.chet.mypixelmodpack'; minSdk 35; targetSdk 28; versionCode 54; versionName '3.10.2' }
  signingConfigs { pack { storeFile file('pack-development.jks'); storePassword 'android'; keyAlias 'pack'; keyPassword 'android' } }
  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.pack } }
  lint { disable 'ExpiredTargetSdkVersion' }

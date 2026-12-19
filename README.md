@@ -1,3 +1,7 @@
+# My Pixel Mod Pack 3.10.2
+
+Roaming R removal now covers mobile UI roaming flows plus late-bound view resources. See docs/ROAMING_3.10.2.md. Square tools navigation and prior CI fixes retained.
+
 # My Pixel Mod Pack 3.10.1
 
 Robolectric runtime-download configuration correction and retained failure reports. Square tools navigation icons and all existing features retained. See docs/CI_RUNTIME_3.10.1.md.

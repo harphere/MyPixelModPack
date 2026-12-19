@@ -1,4 +1,4 @@
-Upgrade from COMPLETE 3.10.0 source only. Preserve paths and upload every listed file.
+Upgrade to 3.10.2 from COMPLETE 3.10.0 only. Preserve paths and upload ALL listed files.
 
 .github/workflows/build.yml
 README.md
@@ -6,9 +6,11 @@ REPLACE_FILES.md
 VALIDATION.md
 app/build.gradle
 app/src/main/java/dev/chet/mypixelmodpack/HomeActivity.java
+app/src/main/java/dev/chet/mypixelmodpack/RoamingIconModule.java
 docs/CI_RUNTIME_3.10.1.md
+docs/ROAMING_3.10.2.md
 release-source-sha256.json
 scripts/check_apk.py
 scripts/check_pack.py
 
-10 files changed/added. These instructions are optional; for older/mixed source use the full ZIP.
+12 files. For other/mixed source use the full ZIP. Instruction lists themselves are optional.
