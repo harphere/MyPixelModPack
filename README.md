@@ -1,3 +1,7 @@
+# My Pixel Mod Pack 3.11.1
+
+Corrects the notification tap fallback service lookup flagged by Android lint. All 3.11.0 icon-tap expansion and earlier components retained. See docs/TAP_LINT_3.11.1.md.
+
 # My Pixel Mod Pack 3.11.0
 
 Expanded notification-icon taps for WhatsApp, Telegram and completed Titanium downloads, plus 2D hit testing and refreshed-icon recovery. See docs/ICON_TAPS_3.11.0.md. All prior components retained.

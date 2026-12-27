@@ -238,6 +238,14 @@ public final class NotificationIconTapModule {
         pending.send(context,0,null,null,null,null,options.toBundle());
         PackRuntime.report("notification_tap_open","notification content action sent: "+pkg);
     }
-    private static void collapse(Context context){try{XposedHelpers.callMethod(context.getSystemService("statusbar"),"collapsePanels");}catch(Throwable unavailable){}}
+    private static void collapse(Context context){
+        try{
+            // StatusBarManager is available inside SystemUI but its service-name constant
+            // is not in the public SDK's @ServiceName list. Use the typed lookup instead.
+            Class<?> managerType=Class.forName("android.app.StatusBarManager");
+            Object manager=context.getSystemService(managerType);
+            if(manager!=null)XposedHelpers.callMethod(manager,"collapsePanels");
+        }catch(Throwable unavailable){/* Optional shade collapse; app launch remains usable. */}
+    }
     private static void note(View root,String stage,String text){root.post(()->PackRuntime.report("notification_tap_"+stage,text));}
 }

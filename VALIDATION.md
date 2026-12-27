@@ -1,7 +1,5 @@
-# 3.11.0 validation
+# 3.11.1 validation
 
-Completed locally: targeted Android 16/Xposed API 82 compilation of the notification tap hook and Home settings UI; 20 real JUnit 4 tests covering app/download eligibility, pending completion metadata, app refresh vs file identity, horizontal and dual-row selection, touch bounds and drag/long-press/multi-touch cancellation. All 20 passed. Source/XML/workflow, version, baseline-preservation and release ZIP digest checks passed.
+The supplied 3.11.0 Actions log shows its unit test and APK assembly tasks completed; lint failed on one WrongConstant error at the statusbar service-name lookup. This revision changes that lookup to Context.getSystemService(Class), without disabling lint or changing the intended runtime behaviour.
 
-The full Android/Robolectric suite, native rendering, lint and APK packaging run through GitHub Actions and were not run locally for this release. Live LSPosed dispatch, Iconify rows and file-opening behaviour need device validation. The identified code gaps are not proof of the cause of every intermittent tap failure.
-
-CI's alternate Robolectric runtime endpoint, full exception logs and always-uploaded test reports remain enabled. No tests are skipped.
+Locally: baseline source hashes verified; corrected notification hook compiled against Android 16/Xposed API 82; source-integrity, XML/workflow, version and ZIP checks passed. Full Android Gradle/lint execution must be verified in the next GitHub Actions run; it was not run locally. Device notification taps still need testing.
