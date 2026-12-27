@@ -4,7 +4,7 @@ import static org.junit.Assert.*;
 public class NotificationTapPolicyTest {
  private NotificationTapPolicy.Route download(boolean ongoing,String channel,String icon,boolean action,boolean indeterminate,int value,int max){return NotificationTapPolicy.route(NotificationTapPolicy.TITANIUM,false,ongoing,channel,"downloads",icon,action,indeterminate,value,max);}
  @Test public void messagingAndExistingAppsOpenWithoutDownloadMetadata(){
-  for(String pkg:new String[]{"org.kman.AquaMail","rpkandrodev.yaata","com.whatsapp","com.whatsapp.w4b","org.telegram.messenger","org.telegram.messenger.web","com.android.dialer"})
+  for(String pkg:new String[]{"org.kman.AquaMail","rpkandrodev.yaata","com.whatsapp","com.whatsapp.w4b","org.telegram.messenger","org.telegram.messenger.web","tw.nekomimi.nekogram","tw.nekomimi.nekogram.beta","com.android.dialer"})
    assertEquals(NotificationTapPolicy.Route.APP,NotificationTapPolicy.route(pkg,false,false,null,null,null,false,false,0,0));
   assertEquals(NotificationTapPolicy.Route.APP,NotificationTapPolicy.route("custom.dialer",true,false,null,null,null,false,false,0,0));
   assertEquals(NotificationTapPolicy.Route.NONE,NotificationTapPolicy.route("unrelated.app",false,false,null,null,null,true,false,0,0));

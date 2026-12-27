@@ -12,7 +12,8 @@ final class NotificationTapPolicy {
             || "com.android.dialer".equals(pkg) || "com.google.android.dialer".equals(pkg)
             || "com.android.incallui".equals(pkg) || "com.whatsapp".equals(pkg)
             || "com.whatsapp.w4b".equals(pkg) || "org.telegram.messenger".equals(pkg)
-            || "org.telegram.messenger.web".equals(pkg);
+            || "org.telegram.messenger.web".equals(pkg) || "tw.nekomimi.nekogram".equals(pkg)
+            || "tw.nekomimi.nekogram.beta".equals(pkg);
     }
     static Route route(String pkg,boolean defaultPhone,boolean ongoing,String channel,String group,
                        String iconName,boolean hasContentAction,boolean indeterminate,int progress,int max) {

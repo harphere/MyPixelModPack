@@ -1,3 +1,7 @@
+# My Pixel Mod Pack 3.11.2
+
+Adds Nekogram stable/beta to notification-icon taps. All earlier features and the 3.11.1 lint correction retained. See docs/NEKOGRAM_3.11.2.md.
+
 # My Pixel Mod Pack 3.11.1
 
 Corrects the notification tap fallback service lookup flagged by Android lint. All 3.11.0 icon-tap expansion and earlier components retained. See docs/TAP_LINT_3.11.1.md.
