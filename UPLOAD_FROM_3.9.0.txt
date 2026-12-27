@@ -1,4 +1,4 @@
-Upgrade to 3.10.2 from COMPLETE 3.9.0 only. Preserve paths and upload ALL listed files.
+Upgrade to 3.11.0 from COMPLETE 3.9.0 only. Preserve paths and upload ALL listed files including the integrity lock.
 
 .github/workflows/build.yml
 README.md
@@ -9,14 +9,20 @@ app/src/main/java/com/chet/navdotstyle/MainActivity.java
 app/src/main/java/com/chet/navdotstyle/NavDotModule.java
 app/src/main/java/com/chet/navdotstyle/SquareToolsGlyphs.java
 app/src/main/java/dev/chet/mypixelmodpack/HomeActivity.java
+app/src/main/java/dev/chet/mypixelmodpack/IconTapTargeting.java
+app/src/main/java/dev/chet/mypixelmodpack/NotificationIconTapModule.java
+app/src/main/java/dev/chet/mypixelmodpack/NotificationTapPolicy.java
 app/src/main/java/dev/chet/mypixelmodpack/RoamingIconModule.java
 app/src/test/java/com/chet/navdotstyle/SquareToolsGlyphsTest.java
 app/src/test/java/dev/chet/mypixelmodpack/FeatureUiTest.java
+app/src/test/java/dev/chet/mypixelmodpack/IconTapTargetingTest.java
+app/src/test/java/dev/chet/mypixelmodpack/NotificationTapPolicyTest.java
 docs/CI_RUNTIME_3.10.1.md
+docs/ICON_TAPS_3.11.0.md
 docs/ROAMING_3.10.2.md
 docs/SQUARE_TOOLS_3.10.0.md
 release-source-sha256.json
 scripts/check_apk.py
 scripts/check_pack.py
 
-18 files. For other/mixed source use the full ZIP. Instruction lists themselves are optional.
+24 files. For another/mixed source use the complete ZIP. These instruction lists are optional.

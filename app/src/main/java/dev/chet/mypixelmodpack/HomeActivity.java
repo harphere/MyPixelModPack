@@ -150,7 +150,7 @@ public final class HomeActivity extends Activity {
     private String description(String key) {
         switch(key) {
             case "hide_roaming": return "Hide the mobile roaming R and its spacing. Does not change roaming, calls or mobile data. Scope: System UI. Restart System UI or reboot after changing.";
-            case "notification_tap": return "Tap a visible AquaMail, YAATA or Phone notification icon to open that app. One app per tap; drags still open the shade. Unlocked screen only. Scope: System UI. Restart System UI or reboot after enabling.";
+            case "notification_tap": return "Tap AquaMail, YAATA, Phone, WhatsApp or Telegram notification icons to open the app. Completed Titanium download icons use their notification open action. One app/action per tap; swipe down still opens the shade. Unlocked only. Scope: System UI. Restart System UI or reboot after updating.";
             case "speaker": return "Phone and WhatsApp calls. Scope: default Phone app/InCall UI plus WhatsApp. Choose the target in SpeakerControl; existing Tasker actions and TOKEN remain supported.";
             case "pie": return "ChromePie menu with status-bar colour matching. Scope: Titanium or supported Chromium browser. Configure the menu here; restart the browser after changes.";
             case "battery": return "Gradient battery styles and placement. Scope: System UI.";
@@ -181,7 +181,7 @@ public final class HomeActivity extends Activity {
     }
     private void diagnostics() {
         StringBuilder text=new StringBuilder("My Pixel Mod Pack "+BuildConfig.VERSION_NAME+"\nSaved switches (restart required):\n");
-        text.append("versionCode=").append(BuildConfig.VERSION_CODE).append("; build_id=pack-3.10.2-r1\n");
+        text.append("versionCode=").append(BuildConfig.VERSION_CODE).append("; build_id=pack-3.11.0-r1\n");
         for(String[] f:FEATURES) text.append(f[0]).append('=').append(prefs.getBoolean(f[0],false)).append('\n');
         android.os.Bundle batteryOptions=dev.chet.batterygradient.SettingsProvider.getDisplayOptions(this);
         text.append("\nBattery settings: style=").append(batteryOptions.getString("style"))

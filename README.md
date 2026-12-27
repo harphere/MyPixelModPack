@@ -1,3 +1,7 @@
+# My Pixel Mod Pack 3.11.0
+
+Expanded notification-icon taps for WhatsApp, Telegram and completed Titanium downloads, plus 2D hit testing and refreshed-icon recovery. See docs/ICON_TAPS_3.11.0.md. All prior components retained.
+
 # My Pixel Mod Pack 3.10.2
 
 Roaming R removal now covers mobile UI roaming flows plus late-bound view resources. See docs/ROAMING_3.10.2.md. Square tools navigation and prior CI fixes retained.
