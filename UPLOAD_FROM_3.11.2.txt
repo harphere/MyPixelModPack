@@ -1,0 +1,17 @@
+Upgrade to 3.11.3 from COMPLETE 3.11.2 only. Preserve paths and upload ALL listed files, including the integrity lock.
+
+.github/workflows/build.yml
+README.md
+REPLACE_FILES.md
+VALIDATION.md
+app/build.gradle
+app/src/main/java/dev/chet/mypixelmodpack/HomeActivity.java
+app/src/main/java/dev/chet/mypixelmodpack/IconTapGesture.java
+app/src/main/java/dev/chet/mypixelmodpack/NotificationIconTapModule.java
+app/src/test/java/dev/chet/mypixelmodpack/IconTapGestureTest.java
+docs/TAP_DIAGNOSTICS_3.11.3.md
+release-source-sha256.json
+scripts/check_apk.py
+scripts/check_pack.py
+
+13 files. Use the complete ZIP for any other or mixed baseline. This instruction file is optional.

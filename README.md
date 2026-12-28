@@ -1,3 +1,7 @@
+# My Pixel Mod Pack 3.11.3
+
+Diagnostic update for notification-icon taps that select an app but cancel before release. Reports now distinguish window CANCEL, movement, timeout, extra pointers and a replaced touch stream, with duration and movement limits. Gesture thresholds and launch behaviour remain unchanged. Nekogram and all existing features retained. See docs/TAP_DIAGNOSTICS_3.11.3.md.
+
 # My Pixel Mod Pack 3.11.2
 
 Adds Nekogram stable/beta to notification-icon taps. All earlier features and the 3.11.1 lint correction retained. See docs/NEKOGRAM_3.11.2.md.
@@ -44,7 +48,7 @@ Adds an optional status-bar battery tap shortcut to Battery settings. Standard m
 
 ## Build and update
 
-See REPLACE_FILES.md for the exact changed files. Upload the complete ZIP contents to the repository root, including the supplied workflow, Gradle files and release-source-sha256.json. Run **Build MyPixelModPack 3.7.0**, download its artifact, install **MyPixelModPack-3.7.0.apk** as an update and reboot. Confirm Version 3.7.0 on the home page. Settings and existing scopes are preserved. No System Framework scope is required.
+See REPLACE_FILES.md for the exact changed files. Upload the complete ZIP contents to the repository root, including the supplied workflow, Gradle files and release-source-sha256.json. Run **Build MyPixelModPack 3.11.3**, download its artifact, install **MyPixelModPack-3.11.3.apk** as an update and reboot. Confirm Version 3.11.3 on the home page. Settings and existing scopes are preserved. No System Framework scope is required.
 
 ## Battery controls
 

@@ -78,13 +78,18 @@ public final class NotificationIconTapModule {
             }catch(Throwable error){XposedBridge.log("PackIconTap: touch surface unavailable: "+name+": "+error);}
         }
         if(hooked.isEmpty())throw new IllegalStateException("No supported status-bar touch surface");
-        PackRuntime.report("notification_tap","touch surfaces="+surfaces.size()+"; 2D selection, app refresh recovery and completed Titanium downloads enabled");
+        // Dispatcher reports overwrite notification_tap; keep installation details separately.
+        PackRuntime.report("notification_tap_hooks","touch surfaces="+surfaces.size()+"; cancellation diagnostics active; thresholds unchanged");
     }
     private void handle(View root,MotionEvent event,XC_MethodHook.MethodHookParam p) {
         int action=event.getActionMasked();
         if(action==MotionEvent.ACTION_DOWN) {
             // Forwarded copies of the same DOWN must not reset a live candidate.
             if(tracking && downTime==event.getDownTime())return;
+            if(tracking) {
+                note(root,"cancel","cancelled: new_DOWN_before_release; app="+target.sbn.getPackageName()
+                    +"; previous "+gesture.measurements()+"; surface="+root.getClass().getSimpleName());
+            }
             reset();if(!unlocked(root.getContext())){note(root,"last","screen locked; shortcut ignored");return;}
             View bar=findBar(root);if(bar==null || !bar.isShown()){note(root,"last","touch reached "+root.getClass().getSimpleName()+"; no visible status-bar icon host");return;}
             float x=event.getRawX(),y=event.getRawY();
@@ -104,9 +109,16 @@ public final class NotificationIconTapModule {
             return;
         }
         if(!tracking)return;
-        if(action==MotionEvent.ACTION_CANCEL || action==MotionEvent.ACTION_POINTER_DOWN
-            || !gesture.update(event.getRawX(),event.getRawY(),event.getEventTime(),event.getPointerCount())) {
-            reset();note(root,"last","cancelled: drag, long press, multi-touch or window CANCEL");return;
+        boolean eligible=gesture.update(event.getRawX(),event.getRawY(),event.getEventTime(),event.getPointerCount());
+        if(action==MotionEvent.ACTION_CANCEL || action==MotionEvent.ACTION_POINTER_DOWN || !eligible) {
+            String reason=action==MotionEvent.ACTION_CANCEL?"window_CANCEL"
+                :action==MotionEvent.ACTION_POINTER_DOWN?"pointer_DOWN":gesture.rejectionReason();
+            String detail="cancelled: "+reason+"; app="+target.sbn.getPackageName()
+                +"; action="+MotionEvent.actionToString(event.getAction())+"; "+gesture.measurements()
+                +"; same_down_time="+(downTime==event.getDownTime())
+                +"; surface="+root.getClass().getSimpleName();
+            // Keep cancellation evidence even if a later lock-screen touch replaces 'last'.
+            note(root,"cancel",detail);note(root,"last",detail);reset();return;
         }
         if(action!=MotionEvent.ACTION_UP)return;
         if(!unlocked(root.getContext())){reset();return;}
@@ -120,6 +132,7 @@ public final class NotificationIconTapModule {
         }
         p.setObjectExtra("pack_request",new Request(launch,current,selectedRoute));
         p.setObjectExtra("pack_action",event.getAction());
+        note(root,"release","tap accepted: "+current.getPackageName()+"; "+gesture.measurements());
         // Give the outer window a clean CANCEL instead of an unfinished DOWN stream.
         event.setAction(MotionEvent.ACTION_CANCEL);reset();
     }
